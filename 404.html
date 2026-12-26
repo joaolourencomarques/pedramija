@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada | Pedra Mija</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/fonts.css">
+<style>
+ :root{--olive:#78764c}
+ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      font:400 16px/1.6 "Open Sans",Helvetica,Arial,sans-serif;color:#5a5a45;background:#fff;padding:2rem}
+ .box{max-width:34rem;text-align:center}
+ img{width:110px;height:auto;margin-bottom:1.5rem}
+ h1{font-size:1.35rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);margin:0 0 .4rem}
+ p{margin:.3rem 0;color:#7a7a68}
+ p.en,p.fr{font-size:.95rem}
+ nav{margin-top:2rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+ nav a{display:inline-block;padding:.55rem 1.2rem;border:1px solid var(--olive);color:var(--olive);
+       text-decoration:none;letter-spacing:.08em;font-size:.82rem;text-transform:uppercase}
+ nav a:hover,nav a:focus{background:var(--olive);color:#fff}
+</style>
+</head>
+<body>
+ <div class="box">
+  <img src="/static/favicon.svg" alt="Quinta da Pedra Mija">
+  <h1>Página não encontrada</h1>
+  <p>A página que procura não existe ou mudou de endereço.</p>
+  <p class="en">The page you are looking for does not exist or has moved.</p>
+  <p class="fr">La page que vous cherchez n’existe pas ou a été déplacée.</p>
+  <nav>
+   <a id="l-pt" href="/pt/inicio/">Início</a>
+   <a id="l-en" href="/en/welcome/">Home</a>
+   <a id="l-fr" href="/fr/bem-vindo/">Accueil</a>
+  </nav>
+ </div>
+<script>
+// Funciona tanto num site de utilizador (raiz /) como num site de projecto (/repositorio/).
+(function(){
+ var m = location.pathname.match(/^(.*?)\/(?:pt|en|fr)\//);
+ var base = m ? m[1] + '/' : '/';
+ var map = {'l-pt':'pt/inicio/','l-en':'en/welcome/','l-fr':'fr/bem-vindo/','':''};
+ for (var id in map){ var el = id && document.getElementById(id); if (el) el.href = base + map[id]; }
+ var img = document.querySelector('img'); if (img) img.src = base + 'static/favicon.svg';
+})();
+</script>
+</body>
+</html>

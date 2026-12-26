@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joaolourencomarques.github.io/pedramija/sitemap.xml
