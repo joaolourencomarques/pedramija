@@ -61,6 +61,29 @@ nunca sobrepõem fotografias já existentes.
 As selecções mais pequenas da página inicial e das páginas *Galeria* / *Photos*
 ficam como estão. Para acrescentar a fotografia também a essas, usar `--todas`.
 
+### Carregar as fotografias pelo site do GitHub
+
+Quem preferir não usar a linha de comandos pode carregá-las pelo navegador:
+abrir no repositório a pasta `wp-content/gallery/a-quinta/` (ou `a-casa_1/`),
+carregar em **Add file › Upload files**, arrastar as fotografias e confirmar
+com *Commit changes*. Nesta via o GitHub aceita ficheiros até 25 MB cada.
+
+As fotografias ficam guardadas mas ainda invisíveis — nenhuma página as
+referencia. Para as ligar ao site, basta depois correr uma vez:
+
+```sh
+git pull
+python3 ferramentas/adicionar-fotos.py quinta --novas
+git add -A && git commit -m "novas fotografias" && git push
+```
+
+O `--novas` encontra tudo o que esteja na pasta da galeria sem estar em uso,
+reduz, gera as miniaturas, limpa os nomes (acentos, espaços, parênteses),
+converte PNG ou HEIC para JPEG e insere as fotografias nas três línguas.
+Se o nome do ficheiro corresponder a uma das fotografias marcadas como
+*Fotografia não recuperada* — `1.jpg` ou `4.jpg` — ocupa esse lugar em vez de
+ir para o fim da galeria.
+
 Depois de conferir no navegador:
 
 ```sh
