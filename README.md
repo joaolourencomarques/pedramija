@@ -46,6 +46,31 @@ tem motor de reservas nem pagamentos, pelo que à partida não cai nessa
 exclusão — mas, tratando-se de um alojamento turístico, a interpretação é da
 GitHub. Alternativas sem essa restrição: Cloudflare Pages, Netlify.
 
+## Acrescentar fotografias à galeria
+
+```sh
+python3 ferramentas/adicionar-fotos.py quinta ~/fotos/*.jpg
+python3 ferramentas/adicionar-fotos.py casa ~/fotos/quarto.jpg
+```
+
+O script trata de tudo: redimensiona a fotografia (lado maior 1024 px), cria a
+miniatura de 140×105, e insere-a nas três páginas da galeria — portuguesa,
+inglesa e francesa. Os nomes dos ficheiros são limpos de acentos e espaços, e
+nunca sobrepõem fotografias já existentes.
+
+As selecções mais pequenas da página inicial e das páginas *Galeria* / *Photos*
+ficam como estão. Para acrescentar a fotografia também a essas, usar `--todas`.
+
+Depois de conferir no navegador:
+
+```sh
+git add -A && git commit -m "novas fotografias" && git push
+```
+
+Precisa do Pillow (`pip install Pillow`). As fotografias ficam em
+`wp-content/gallery/a-quinta/` ou `wp-content/gallery/a-casa_1/`, com as
+miniaturas na subpasta `thumbs/`.
+
 ## Fotografias em falta
 
 Duas fotografias da galeria «A Quinta» aparecem como *Fotografia não
