@@ -4,7 +4,8 @@ Versão estática do antigo `pedramija.com`, reconstruída a partir de capturas 
 Internet Archive (sobretudo de maio de 2019). Não precisa de WordPress, PHP nem
 base de dados: são ficheiros HTML, CSS, JavaScript e imagens.
 
-**30 páginas** em português, inglês e francês, mais a página de erro.
+**39 páginas** em português, inglês e francês, mais a página de erro.
+Cinco galerias: A Casa, A Quinta, A Piscina, A Natureza e Actividades.
 
 ## Ver no computador
 
@@ -50,8 +51,10 @@ GitHub. Alternativas sem essa restrição: Cloudflare Pages, Netlify.
 
 ```sh
 python3 ferramentas/adicionar-fotos.py quinta ~/fotos/*.jpg
-python3 ferramentas/adicionar-fotos.py casa ~/fotos/quarto.jpg
+python3 ferramentas/adicionar-fotos.py piscina ~/fotos/piscina.jpg
 ```
+
+Galerias: `casa`, `quinta`, `piscina`, `natureza`, `actividades`.
 
 O script trata de tudo: redimensiona a fotografia (lado maior 1024 px), cria a
 miniatura de 140×105, e insere-a nas três páginas da galeria — portuguesa,
@@ -99,9 +102,10 @@ miniaturas na subpasta `thumbs/`.
 - **Preços**: a tabela é a de 2016 captada em 2019. Está assinalada como
   histórica em todas as línguas, mas não corresponde aos preços actuais.
 - **Contactos**: telefone, email e moradas vêm do site antigo — confirmar.
-- **Fotografias**: as galerias foram substituídas por fotografias actuais da
-  quinta e da casa (43 e 21). Algumas mostram pessoas, incluindo crianças, e o
-  texto alternativo das imagens é genérico — vale a pena rever ambas as coisas.
+- **Fotografias**: as galerias têm fotografias actuais da quinta e da casa.
+  Algumas mostram pessoas, incluindo crianças, e o texto alternativo das
+  imagens é genérico — vale a pena rever ambas as coisas.
+- **A Piscina** tem apenas 3 fotografias; precisa de mais para não ficar magra.
 - **Ligações externas** (termas, golfe, quintas da região): algumas podem já
   não existir.
 - **Francês, página «Activités»**: não foi encontrada no arquivo; o texto é uma

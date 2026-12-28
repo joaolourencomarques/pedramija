@@ -1959,6 +1959,9 @@ footer.entry-meta:empty {
 
 #pm-header.galeria-a-casa { background: url("images/banners/galeria/galeriaAcasa.jpg"); }
 #pm-header.galeria-a-quinta { background: url("images/banners/galeria/galeriaAquita.jpg"); }
+#pm-header.galeria-a-piscina { background: url("images/banners/galeria/galeriaApiscina.jpg"); }
+#pm-header.galeria-a-natureza { background: url("images/banners/galeria/galeriaAnatureza.jpg"); }
+#pm-header.galeria-actividades { background: url("images/banners/galeria/galeriaActividades.jpg"); }
 
 #pm-header.pr-precos-reservas { background: url("images/banners/precos_reservas/preservas.jpg"); }
 
