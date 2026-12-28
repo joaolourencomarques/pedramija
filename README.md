@@ -94,26 +94,14 @@ Precisa do Pillow (`pip install Pillow`). As fotografias ficam em
 `wp-content/gallery/a-quinta/` ou `wp-content/gallery/a-casa_1/`, com as
 miniaturas na subpasta `thumbs/`.
 
-## Fotografias em falta
-
-Duas fotografias da galeria «A Quinta» aparecem como *Fotografia não
-recuperada*, e a segunda página dessa galeria (cerca de 20 imagens) não foi
-reconstruída. Para tentar recuperá-las do Internet Archive:
-
-```sh
-python3 ferramentas/recuperar-fotos.py            # só descarrega
-python3 ferramentas/recuperar-fotos.py --aplicar  # descarrega e insere nas páginas
-```
-
-Se tiver os originais, é preferível substituí-los directamente em
-`wp-content/gallery/a-quinta/` (imagem grande) e em
-`wp-content/gallery/a-quinta/thumbs/` (miniatura, prefixo `thumbs_`).
-
 ## A rever antes de divulgar
 
 - **Preços**: a tabela é a de 2016 captada em 2019. Está assinalada como
   histórica em todas as línguas, mas não corresponde aos preços actuais.
 - **Contactos**: telefone, email e moradas vêm do site antigo — confirmar.
+- **Fotografias**: as galerias foram substituídas por fotografias actuais da
+  quinta e da casa (43 e 21). Algumas mostram pessoas, incluindo crianças, e o
+  texto alternativo das imagens é genérico — vale a pena rever ambas as coisas.
 - **Ligações externas** (termas, golfe, quintas da região): algumas podem já
   não existir.
 - **Francês, página «Activités»**: não foi encontrada no arquivo; o texto é uma
