@@ -6,8 +6,7 @@ Acrescenta fotografias a uma das galerias do site.
     python3 ferramentas/adicionar-fotos.py casa /caminho/foto.jpg --todas
     python3 ferramentas/adicionar-fotos.py quinta --novas
 
-Galerias: "quinta" (A Quinta / The Farm / La Ferme)
-          "casa"   (A Casa / The House / La Propriété)
+Galerias: quinta, casa, piscina, natureza, actividades
 
 O script redimensiona a fotografia, cria a miniatura e insere-a nas três
 páginas da galeria (português, inglês e francês). As selecções de fotografias
@@ -28,9 +27,12 @@ import argparse, os, re, shutil, sys, unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GALERIAS = {"quinta": "a-quinta", "a-quinta": "a-quinta",
-            "casa": "a-casa_1", "a-casa": "a-casa_1", "a-casa_1": "a-casa_1"}
+            "casa": "a-casa_1", "a-casa": "a-casa_1", "a-casa_1": "a-casa_1",
+            "piscina": "a-piscina", "a-piscina": "a-piscina",
+            "natureza": "a-natureza", "a-natureza": "a-natureza",
+            "actividades": "atividades", "atividades": "atividades"}
 LADO_MAX = 1024          # lado maior da imagem grande
-MINIATURA = (140, 105)   # tamanho das miniaturas, como no resto do site
+MINIATURA = (180, 101)   # 16:9, como o resto do site
 QUALIDADE = 85
 
 try:
@@ -197,7 +199,7 @@ def main():
 
     galeria = GALERIAS.get(a.galeria.lower())
     if not galeria:
-        sys.exit("Galeria desconhecida. Usa 'quinta' ou 'casa'.")
+        sys.exit("Galeria desconhecida. Usa: " + ", ".join(sorted(set(GALERIAS))))
     paginas = paginas_da_galeria(galeria, a.todas)
     if not paginas:
         sys.exit("Não encontrei páginas com essa galeria. Corre o script a partir da raiz do site.")
