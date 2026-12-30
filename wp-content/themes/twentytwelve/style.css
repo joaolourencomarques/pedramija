@@ -1887,24 +1887,6 @@ footer.entry-meta:empty {
 	width: 75%;
 }
 
-.footer-pm-bottom{
-	margin-top: 30px;
-}
-
-.footer-pm-bottom ul li {
-	float: left;
-	margin-right: 60px;
-}
-
-.footer-pm-bottom ul li:last-child { margin-right: 0}
-
-.footer-pm-bottom ul li a { display: block; }
-
-.footer-pm-bottom .proder { background: url("../../uploads/2015/03/proder.jpg") center center no-repeat; width: 160px; height: 102px;}
-.footer-pm-bottom .leader { background: url("../../uploads/2015/03/leader.jpg") center center no-repeat; width: 64px; height: 102px;}
-.footer-pm-bottom .governo-de-portugal { background: url("../../uploads/2015/03/governodeportugal.jpg") center center no-repeat; width: 302px; height: 102px;}
-.footer-pm-bottom .uniao-europeia { background: url("../../uploads/2015/03/uniaoeuropeia.jpg") center center no-repeat; width: 233px; height: 102px;}
-
 .main-navigation ul li.current_page_item ul, .main-navigation ul li.current_page_parent ul{
 	display: inline !important;
 	position: absolute;
