@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorar a casa em 3D · Quinta da Pedra Mija</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.45 system-ui, sans-serif;
+      color: #2e342a;
+      background: #faf8f3;
+    }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { margin: 0 }
+    main {
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: clamp(.65rem, 2vw, 1.15rem);
+    }
+    h1 {
+      margin: 0 0 .45rem;
+      font: 500 clamp(1.45rem, 4vw, 2.1rem)/1.12 Georgia, serif;
+      letter-spacing: -.025em;
+    }
+    p { margin: 0 }
+    #guide, footer { font-size: .85rem; color: #56584e }
+    .stage {
+      position: relative;
+      isolation: isolate;
+      height: clamp(280px, calc(100dvh - 155px), 620px);
+      margin: .8rem 0 .65rem;
+      background: #e8e4dc;
+      border: 1px solid #d6cec1;
+      border-radius: .65rem;
+      overflow: hidden;
+    }
+    model-viewer, .preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    model-viewer { --poster-color: #e8e4dc }
+    .preview { margin: 0; pointer-events: none }
+    .preview img { width: 100%; height: 100%; object-fit: contain; display: block }
+    .activate {
+      position: absolute;
+      inset-inline: .5rem;
+      bottom: .78rem;
+      text-align: center;
+      pointer-events: none;
+    }
+    button {
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 650;
+      padding: .56rem .83rem;
+      border: 1px solid #8a9281;
+      border-radius: .42rem;
+      background: #faf8f3;
+      color: #2e342a;
+      cursor: pointer;
+    }
+    button:hover { background: #eaece3 }
+    button:focus-visible { outline: 3px solid #966643; outline-offset: 3px }
+    #start {
+      pointer-events: auto;
+      border-color: #373f32;
+      background: #373f32;
+      color: white;
+      box-shadow: 0 .2rem .65rem #26252138;
+    }
+    #start:hover { background: #485443 }
+    #start:disabled { opacity: .8; cursor: progress }
+    footer { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem }
+    footer p { flex: 1 1 13rem }
+    .tools { display: flex; gap: .35rem; flex-wrap: wrap }
+    #status:not(:empty) { font-size: .85rem; margin-bottom: .5rem }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="heading">Explorar a casa em 3D</h1>
+    <p id="guide">Arrasta para rodar. Usa a roda do rato ou dois dedos para aproximar.</p>
+    <div class="stage">
+      <model-viewer id="model" hidden tabindex="0"
+        alt="Maquete 3D em corte da Quinta da Pedra Mija, com a lareira na sala"
+        aria-describedby="guide"
+        camera-controls
+        touch-action="pan-y"
+        interaction-prompt="none"
+        loading="eager"
+        environment-image="neutral"
+        shadow-intensity="0.75"
+        camera-orbit="-25deg 35deg 79%"
+        field-of-view="29deg"
+        min-camera-orbit="auto 4deg 2m"
+        max-camera-orbit="auto 86deg 190%">
+        <div slot="progress-bar"></div>
+      </model-viewer>
+      <figure id="preview" class="preview">
+        <img id="image" src="./quinta-pedra-mija-interior.webp" width="1800" height="1234"
+             alt="Maquete em corte da Quinta da Pedra Mija, com a lareira na sala">
+      </figure>
+      <div id="activation" class="activate">
+        <button id="start" type="button" hidden>Explorar em 3D</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <footer>
+      <p id="disclosure">Maquete ilustrativa da Quinta da Pedra Mija.</p>
+      <div id="tools" class="tools" hidden>
+        <button id="top" type="button">Vista de cima</button>
+        <button id="fireplace" type="button">Lareira</button>
+        <button id="reset" type="button">Vista inicial</button>
+      </div>
+    </footer>
+  </main>
+  <script type="module">
+    const copy = {
+      pt: {
+        locale: 'pt-PT', heading: 'Explorar a casa em 3D',
+        guide: 'Arrasta para rodar. Usa a roda do rato ou dois dedos para aproximar.',
+        alt: 'Maquete em corte da Quinta da Pedra Mija, com a lareira na sala',
+        start: 'Explorar em 3D', loading: 'A carregar a maquete 3D…',
+        error: 'Não foi possível carregar a maquete 3D. Podes voltar a tentar.',
+        top: 'Vista de cima', fireplace: 'Lareira', reset: 'Vista inicial',
+        disclosure: 'Maquete ilustrativa da Quinta da Pedra Mija.'
+      },
+      en: {
+        locale: 'en-GB', heading: 'Explore the house in 3D',
+        guide: 'Drag to rotate. Scroll or pinch to zoom.',
+        alt: 'Cutaway model of Quinta da Pedra Mija, showing the living-room fireplace',
+        start: 'Explore in 3D', loading: 'Loading the 3D model…',
+        error: 'The 3D model could not be loaded. Please try again.',
+        top: 'Top view', fireplace: 'Fireplace', reset: 'Reset view',
+        disclosure: 'Illustrative model of Quinta da Pedra Mija.'
+      },
+      fr: {
+        locale: 'fr', heading: 'Explorer la maison en 3D',
+        guide: 'Faites glisser pour tourner. Utilisez la molette ou pincez pour zoomer.',
+        alt: 'Maquette en coupe de la Quinta da Pedra Mija, avec la cheminée du salon',
+        start: 'Explorer en 3D', loading: 'Chargement de la maquette 3D…',
+        error: 'La maquette 3D n’a pas pu être chargée. Vous pouvez réessayer.',
+        top: 'Vue de dessus', fireplace: 'Cheminée', reset: 'Vue initiale',
+        disclosure: 'Maquette illustrative de la Quinta da Pedra Mija.'
+      }
+    };
+    const parameters = new URLSearchParams(location.search);
+    const requestedLanguage = parameters.get('lang');
+    const words = Object.hasOwn(copy, requestedLanguage) ? copy[requestedLanguage] : copy.pt;
+    const find = id => document.getElementById(id);
+    const viewer = find('model');
+    const start = find('start');
+    const status = find('status');
+
+    document.documentElement.lang = words.locale;
+    document.title = words.heading + ' · Quinta da Pedra Mija';
+    for (const id of ['heading', 'guide', 'start', 'top', 'fireplace', 'reset', 'disclosure']) {
+      find(id).textContent = words[id];
+    }
+    find('image').alt = words.alt;
+    viewer.setAttribute('alt', words.alt);
+    start.hidden = false;
+
+    const initialOrbit = '-25deg 35deg 79%';
+    const modelPath = './quinta-pedra-mija-interior-3d.glb';
+
+    function showError() {
+      viewer.hidden = true;
+      viewer.removeAttribute('src');
+      start.disabled = false;
+      status.textContent = words.error;
+    }
+
+    viewer.addEventListener('load', () => {
+      find('preview').hidden = true;
+      find('activation').hidden = true;
+      find('tools').hidden = false;
+      status.textContent = '';
+      viewer.focus({ preventScroll: true });
+    });
+    viewer.addEventListener('error', showError);
+
+    async function loadInterior() {
+      start.disabled = true;
+      status.textContent = words.loading;
+      try {
+        await import('./vendor/model-viewer.min.js');
+        viewer.hidden = false;
+        viewer.setAttribute('src', modelPath);
+      } catch {
+        showError();
+      }
+    }
+    start.addEventListener('click', loadInterior);
+    if (parameters.get('abrir') === '1') void loadInterior();
+
+    function changeView(orbit, target = 'auto auto auto') {
+      viewer.cameraTarget = target;
+      viewer.cameraOrbit = orbit;
+      viewer.fieldOfView = '29deg';
+      viewer.focus({ preventScroll: true });
+    }
+    find('top').addEventListener('click', () => changeView('0deg 4deg 84%'));
+    find('fireplace').addEventListener('click', () => changeView('-76deg 61deg 6.8m', '12.35m 0.84m 2.6m'));
+    find('reset').addEventListener('click', () => changeView(initialOrbit));
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O terreno da quinta em 3D · Quinta da Pedra Mija</title>
+  <style>
+    :root{color-scheme:light;font:16px/1.45 system-ui,sans-serif;color:#2e342a;background:#faf8f3}
+    *,*::before{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0}
+    main{max-width:76rem;margin:auto;padding:clamp(.65rem,2vw,1.15rem)}
+    h1{margin:0 0 .45rem;font:500 clamp(1.45rem,4vw,2.1rem)/1.12 Georgia,serif;letter-spacing:-.025em}
+    p{margin:0}
+    #guide,#notice,.sources{font-size:.84rem;color:#51564b}
+    .stage{position:relative;isolation:isolate;height:clamp(280px,calc(100dvh - 190px),600px);margin:.8rem 0 .65rem;background:#e8e4d9;border:1px solid #d6cec1;border-radius:.65rem;overflow:hidden}
+    model-viewer,.poster{position:absolute;inset:0;width:100%;height:100%}
+    model-viewer{--poster-color:#e8e4d9}
+    .poster{pointer-events:none;object-fit:contain}
+    .activation{position:absolute;inset-inline:.5rem;bottom:.78rem;text-align:center;pointer-events:none}
+    button{font:650 .88rem/1.25 system-ui,sans-serif;padding:.56rem .83rem;border:1px solid #8a9281;border-radius:.42rem;background:#faf8f3;color:#2e342a;cursor:pointer}
+    button:hover{background:#eaece3}
+    button:focus-visible,a:focus-visible{outline:3px solid #966643;outline-offset:3px}
+    #start{pointer-events:auto;border-color:#373f32;background:#373f32;color:#fff;box-shadow:0 .2rem .65rem #26252138}
+    #start:disabled{opacity:.83;cursor:progress}
+    .tools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+    .tools button[aria-pressed=true]{background:#e4e9dc;border-color:#53654d}
+    .sources a{color:#455342;text-underline-offset:.16em}
+    .sources{margin-top:.3rem}
+    .credit{font-size:.72rem}
+    .pin{position:relative;z-index:2;display:block;margin-left:.35rem;font-size:.73rem;font-weight:650;line-height:1.2;white-space:nowrap;padding:.27rem .5rem;border-radius:.3rem;background:#fff8e9;box-shadow:0 2px 6px #0005;color:#273022;pointer-events:none}
+    .pin::before{content:"";position:absolute;left:-.58rem;top:50%;width:.46rem;height:.46rem;border:1px solid #fef8eb;border-radius:50%;background:#a85727;transform:translateY(-50%)}
+    .pin-action{pointer-events:auto;cursor:pointer}
+    .pin-action:hover{background:#e8ecdf}
+    #interior-frame{display:block;width:100%;height:clamp(470px,calc(100dvh - 60px),680px);border:0;margin-top:.5rem}
+    #status:not(:empty){font-size:.84rem;margin:.35rem 0}
+  </style>
+</head>
+<body>
+  <main>
+    <div id="landscape">
+    <h1 id="heading">O terreno da quinta em 3D</h1>
+    <p id="guide">Arrasta para rodar e usa a roda do rato ou dois dedos para aproximar. Clica na casa para entrar.</p>
+    <div class="stage">
+      <model-viewer id="model" hidden tabindex="0"
+        alt="Maquete 3D da Quinta da Pedra Mija recortada pelo contorno da propriedade"
+        aria-describedby="guide"
+        camera-controls touch-action="pan-y" interaction-prompt="none" loading="eager"
+        environment-image="neutral" shadow-intensity="0.35"
+        camera-orbit="31deg 37deg 425m" field-of-view="32deg"
+        min-camera-orbit="auto 5deg 8m" max-camera-orbit="auto 85deg 900m">
+        <div slot="progress-bar"></div>
+        <button class="pin pin-action" id="house-pin" slot="hotspot-casa" type="button" aria-label="Explorar o interior da casa em 3D">Casa · Interior</button>
+        <span class="pin" id="pool-pin" slot="hotspot-piscina">Piscina</span>
+      </model-viewer>
+      <img class="poster" id="poster" src="./quinta-pedra-mija-limite.webp" width="1600" height="1180"
+        alt="Vista oblíqua da Quinta da Pedra Mija recortada pelo contorno indicado">
+      <div id="activation" class="activation">
+        <button id="start" type="button" hidden>Explorar em 3D</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="tools" id="tools" hidden>
+      <button id="overview" type="button" aria-pressed="true">Toda a quinta</button>
+      <button id="house" type="button" aria-pressed="false">Casa</button>
+      <button id="pool" type="button" aria-pressed="false">Piscina</button>
+      <button id="top" type="button" aria-pressed="false">Vista de cima</button>
+    </div>
+    <p id="notice">Perímetro indicativo. A casa e as copas seguem a fotografia aérea. As alturas das árvores são ilustrativas. Relevo ampliado 1,35×.</p>
+    <p class="sources">
+      <a href="https://www.dgterritorio.gov.pt/novo-catalogo-de-ortofotos-de-portugal-continental-no-centro-de-dados-da-dgt" target="_blank" rel="noopener">DGT · Ortofotos 2025 · CC BY 4.0</a>
+      · <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM GLO-30</a>
+    </p>
+    <p class="sources credit" lang="en">Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+    </div>
+    <div id="interior" hidden>
+      <button id="back-to-grounds" type="button">← Voltar à quinta</button>
+      <iframe id="interior-frame" title="Interior da casa em 3D"></iframe>
+    </div>
+  </main>
+  <script type="module">
+    const copy={
+      pt:{lang:'pt-PT',heading:'O terreno da quinta em 3D',guide:'Arrasta para rodar e usa a roda do rato ou dois dedos para aproximar. Clica na casa para entrar.',
+        start:'Explorar em 3D',overview:'Toda a quinta',top:'Vista de cima',house:'Casa',pool:'Piscina',housePin:'Casa · Interior',frameTitle:'Interior da casa em 3D',back:'← Voltar à quinta',
+        notice:'Perímetro indicativo. A casa e as copas seguem a fotografia aérea. As alturas das árvores são ilustrativas. Relevo ampliado 1,35×.',
+        alt:'Maquete 3D da Quinta da Pedra Mija recortada pelo contorno indicado',loading:'A carregar a maquete 3D…',error:'Não foi possível carregar o 3D. Podes voltar a tentar.'},
+      en:{lang:'en-GB',heading:'The farm grounds in 3D',guide:'Drag to rotate, and scroll or pinch to zoom. Click the house to go inside.',
+        start:'Explore in 3D',overview:'Whole farm',top:'Top view',house:'House',pool:'Pool',housePin:'House · Interior',frameTitle:'3D tour of the house interior',back:'← Back to the grounds',
+        notice:'Approximate boundary. The house and tree crowns follow the aerial imagery. Tree heights are illustrative. Terrain heights are exaggerated by 1.35×.',
+        alt:'3D model of Quinta da Pedra Mija cropped to the marked boundary',loading:'Loading the 3D model…',error:'The 3D view could not be loaded. Please try again.'},
+      fr:{lang:'fr',heading:'Le terrain de la ferme en 3D',guide:'Faites glisser pour tourner, et utilisez la molette ou pincez pour zoomer. Cliquez sur la maison pour entrer.',
+        start:'Explorer en 3D',overview:'Toute la ferme',top:'Vue de dessus',house:'Maison',pool:'Piscine',housePin:'Maison · Intérieur',frameTitle:'Visite de l’intérieur en 3D',back:'← Retour à la propriété',
+        notice:'Périmètre indicatif. La maison et les houppiers suivent la photographie aérienne. Les hauteurs des arbres sont indicatives. Le relief est amplifié de 1,35×.',
+        alt:'Maquette 3D de la Quinta da Pedra Mija limitée au périmètre indiqué',loading:'Chargement de la maquette 3D…',error:'La vue 3D n’a pas pu être chargée. Vous pouvez réessayer.'}
+    };
+    const mode=new URLSearchParams(location.search).get('lang');
+    const lang=Object.hasOwn(copy,mode)?mode:'pt';
+    const words=copy[lang];
+    const find=id=>document.getElementById(id);
+    const model=find('model');
+    const start=find('start');
+    const status=find('status');
+    const landscape=find('landscape');
+    const interior=find('interior');
+    const frame=find('interior-frame');
+    const back=find('back-to-grounds');
+    const housePin=find('house-pin');
+    const houseMaterials=new Set(["Chapéu de chaminé", "Granito da casa 0", "Granito da casa 1", "Granito da casa 2", "Granito da casa 3", "Granito da casa 4", "Granito da casa 5", "Granito da casa 6", "Granito da casa 7", "Junta da tijoleira", "Junta de granito", "Madeira da caixilharia", "Madeira do alpendre", "Remate da cobertura", "Sombra do forno", "Telha antiga 0", "Telha antiga 1", "Telha antiga 2", "Telha antiga 3", "Telha antiga 4", "Telha antiga 5", "Telha antiga 6", "Telhado · suporte", "Tijoleira do terraço", "Vidro das janelas"]);
+    let returnFocus;
+    let press;
+    const positions={"house": "20.05m 19.84m -53.43m", "pool": "23.57m 9.58m -14.34m", "houseFocus": "20.05m 16.34m -53.43m", "poolFocus": "23.57m 8.03m -14.34m"};
+    document.documentElement.lang=words.lang;
+    document.title=words.heading+' · Quinta da Pedra Mija';
+    for (const id of ['heading','guide','start','overview','top','house','pool','notice']) find(id).textContent=words[id];
+    for (const id of ['house','pool']) {
+      const pin=find(id+'-pin');
+      pin.dataset.position=positions[id];
+      pin.textContent=words[id];
+    }
+    model.setAttribute('alt',words.alt);
+    find('poster').alt=words.alt;
+    housePin.textContent=words.housePin;
+    housePin.setAttribute('aria-label',words.frameTitle);
+    frame.title=words.frameTitle;
+    back.textContent=words.back;
+    start.hidden=false;
+
+    function openInterior(trigger) {
+      if (!interior.hidden) return;
+      returnFocus=trigger;
+      if (!frame.hasAttribute('src')) {
+        const url=new URL('../maquete-3d/',location.href);
+        url.searchParams.set('lang',lang);
+        url.searchParams.set('abrir','1');
+        frame.src=url.href;
+      }
+      landscape.hidden=true;
+      interior.hidden=false;
+      back.focus({preventScroll:true});
+    }
+
+    back.addEventListener('click',()=>{
+      interior.hidden=true;
+      landscape.hidden=false;
+      returnFocus?.focus({preventScroll:true});
+    });
+    housePin.addEventListener('click',event=>{
+      event.stopPropagation();
+      openInterior(housePin);
+    });
+
+    const capture={capture:true};
+    model.addEventListener('pointerdown',event=>{
+      press=event.isPrimary&&event.button===0&&!event.composedPath().includes(housePin)
+        ? {id:event.pointerId,x:event.clientX,y:event.clientY,moved:false} : null;
+    },capture);
+    model.addEventListener('pointermove',event=>{
+      if (press?.id===event.pointerId&&Math.hypot(event.clientX-press.x,event.clientY-press.y)>7) {
+        press.moved=true;
+      }
+    },capture);
+    model.addEventListener('pointercancel',()=>{press=null},capture);
+    model.addEventListener('pointerup',event=>{
+      const tap=press?.id===event.pointerId&&!press.moved
+        &&Math.hypot(event.clientX-press.x,event.clientY-press.y)<=7;
+      press=null;
+      if (tap&&model.loaded&&houseMaterials.has(model.materialFromPoint(event.clientX,event.clientY)?.name)) {
+        openInterior(model);
+      }
+    },capture);
+
+    const views={
+      overview:{target:'auto auto auto',angles:'31deg 37deg',radius:425},
+      house:{target:positions.houseFocus,angles:'8deg 61deg',radius:54},
+      pool:{target:positions.poolFocus,angles:'23deg 39deg',radius:85},
+      top:{target:'auto auto auto',angles:'0deg 5deg',radius:438}
+    };
+    function changeView(view) {
+      const {target,angles,radius}=views[view];
+      const portraitFit=Math.max(1,1.08*model.clientHeight/model.clientWidth);
+      model.cameraTarget=target;
+      model.cameraOrbit=angles+' '+Math.round(radius*portraitFit)+'m';
+      model.fieldOfView='32deg';
+      for (const id of Object.keys(views)) find(id).setAttribute('aria-pressed',String(id===view));
+      find('house-pin').hidden=view==='pool';
+      find('pool-pin').hidden=view==='house';
+    }
+    for (const id of Object.keys(views)) find(id).addEventListener('click',()=>changeView(id));
+
+    function showError(){
+      model.hidden=true;
+      model.removeAttribute('src');
+      start.disabled=false;
+      status.textContent=words.error;
+    }
+    model.addEventListener('error',showError);
+    model.addEventListener('load',()=>{
+      find('poster').hidden=true;
+      find('activation').hidden=true;
+      find('tools').hidden=false;
+      changeView('overview');
+      status.textContent='';
+      model.focus({preventScroll:true});
+    });
+    start.addEventListener('click',async ()=>{
+      start.disabled=true;
+      status.textContent=words.loading;
+      try{
+        await import('../maquete-3d/vendor/model-viewer.min.js');
+        model.hidden=false;
+        model.setAttribute('src','./quinta-pedra-mija-limite.glb');
+      }catch{showError()}
+    });
+  </script>
+</body>
+</html>
