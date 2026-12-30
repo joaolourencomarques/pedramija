@@ -45,3 +45,8 @@ iframe{max-width:100%}
 	.ngg-galleryoverview{grid-template-columns:repeat(3,1fr)}
 	.pm-home-gallery .ngg-galleryoverview{grid-template-columns:repeat(2,1fr)}
 }
+
+/* Plantas ao lado das descricoes */
+.col-1 a.ngg-fancybox { display: inline-block; }
+.col-1 a.ngg-fancybox img { max-width: 100%; height: auto; border: 1px solid #e4e2d6; border-radius: 2px; }
+.col-1 a.ngg-fancybox:hover img { border-color: #a29f7e; }
